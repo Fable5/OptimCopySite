@@ -15,4 +15,9 @@ const html=read('index.html').replaceAll('./mark.svg',data('mark.svg','image/svg
   .replace(/<link rel="stylesheet"[^>]+>/,()=>'<style>'+css+'</style>')
   .replace('</body>',()=>'<script type="module">'+main+'</script></body>')
 const credits=['Three','Onest'].map(name=>readFileSync(name+'-LICENSE.txt','utf8')).join('\n')
-writeFileSync('OptimCopy.html',html+'\n<!--\n'+credits+'\n-->')
+const standalone = html+'\n<!--\n'+credits+'\n-->'
+writeFileSync('OptimCopy.html', standalone)
+writeFileSync('index.html', standalone)
+for (const name of ['Three', 'Onest']) {
+  writeFileSync(dist+name+'-LICENSE.txt', readFileSync(name+'-LICENSE.txt'))
+}

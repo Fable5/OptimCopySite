@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="robots" content="noindex">
+  <title>OptimCopy — типография в Москве</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  </svg>
+  <main id="hero">
+    <header>
+      <a class="brand" href="#hero"><img src="/mark.svg" width="48" height="44" alt="">OptimCopy</a>
+      <nav aria-label="Основное меню">
+        <button data-panel="services">Услуги</button>
+        <a href="https://optimcopy.ru/primeri_rabot.php" target="_blank" rel="noopener">Примеры работ</a>
+        <button data-panel="about">О типографии</button>
+        <button data-panel="contacts">Контакты</button>
+      </nav>
+      <div class="right">
+        <a class="phone" href="tel:+74959734227">+7 (495) 973-42-27</a>
+        <button class="outline" data-panel="order">Заказать печать</button>
+        <button class="menu" data-panel="menu" aria-label="Открыть меню"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+      </div>
+    </header>
+    <section>
+      <h1><span>Напечатаем</span> <span>и доставим</span> <span>за 24 часа</span></h1>
+      <p>Визитки, листовки, буклеты и&nbsp;другая полиграфия с&nbsp;доставкой по&nbsp;Москве.</p>
+      <div class="actions">
+        <a class="primary" href="https://optimcopy.ru/calculator.php" target="_blank" rel="noopener">Рассчитать стоимость <svg><use href="#arrow"/></svg></a>
+        <button class="more" data-panel="services">Смотреть услуги <svg><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <div class="stage">
+      <canvas tabindex="0" role="button" aria-label="Перевернуть визитки OptimCopy" aria-keyshortcuts="Enter Space" aria-description="Пробел приостанавливает или продолжает анимацию."></canvas>
+    </div>
+  </main>
+  <dialog aria-labelledby="heading">
+    <button class="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+    <h2 id="heading"></h2>
+    <div id="body"></div>
+  </dialog>
+  <template id="services" data-title="Услуги">
+    <a href="https://optimcopy.ru/vizitki.php">Визитки</a>
+    <a href="https://optimcopy.ru/listovki.php">Листовки</a>
+    <a href="https://optimcopy.ru/bukleti.php">Буклеты</a>
+    <a href="https://optimcopy.ru/flaeri.php">Флаеры</a>
+    <a href="https://optimcopy.ru/">Вся продукция</a>
+  </template>
+  <template id="contacts" data-title="Контакты">
+    <p>Москва, Бибиревская ул., 17Б<br>2 этаж, офис 5, метро «Бибирево»</p>
+    <p>Приём и выдача заказов<br>по будням с 11:00 до 17:30</p>
+    <a href="tel:+74959734227">+7 (495) 973-42-27</a>
+    <a href="mailto:zakaz@optimcopy.ru">zakaz@optimcopy.ru</a>
+  </template>
+  <template id="order" data-title="Заказать печать">
+    <p>Отправьте макет на почту типографии. Укажите тираж, размер и нужный срок. Если нужна помощь с выбором бумаги, позвоните нам.</p>
+    <a href="mailto:zakaz@optimcopy.ru?subject=Заказ%20печати">zakaz@optimcopy.ru</a>
+    <a href="tel:+74959734227">+7 (495) 973-42-27</a>
+  </template>
+  <template id="about" data-title="О типографии">
+    <p>OptimCopy — московская типография в трёх минутах от метро «Бибирево». Печатаем визитки, листовки, каталоги и баннеры.</p>
+    <p>Используем цифровую, офсетную и широкоформатную печать. Готовый тираж можно забрать в офисе или заказать доставку по Москве.</p>
+    <button data-panel="contacts">Как нас найти</button>
+  </template>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
