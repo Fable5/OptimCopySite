@@ -1,0 +1,125 @@
+@font-face {
+  font-family: Onest;
+  src: url('@fontsource-variable/onest/files/onest-latin-wght-normal.woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Onest;
+  src: url('@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0400-045F,U+0490-0491,U+2116;
+}
+:root {
+  color-scheme: dark;
+  --ink: #080808;
+  --accent: #ffda1d;
+  --margin: 6vw;
+  --ease: cubic-bezier(.2,.8,.2,1);
+  font: 450 clamp(15px,1.14vw,21px)/1.4 Onest, sans-serif;
+  color: #f5f5f3;
+  background: var(--ink);
+}
+* { box-sizing: border-box }
+body,h1,h2,p { margin: 0 }
+::selection { color: black; background: var(--accent) }
+button,a { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; text-decoration: none; transition: color .18s, transform .2s var(--ease),background-color .2s }
+button:active,a:active { transform: scale(.97) }
+:focus-visible { outline: 2px solid #009fe3; outline-offset: 5px }
+svg { width: 1.4em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .24s var(--ease) }
+main { position: relative; min-height: max(100svh, 570px); isolation: isolate; display: flex; align-items: center; padding: 9rem var(--margin) 8rem; overflow: hidden }
+header,nav,.right,.brand,.actions,.primary,.more { display:flex; align-items:center }
+header { position:absolute; top: clamp(22px,3.8svh,54px); left:var(--margin); right:var(--margin); justify-content:space-between; z-index:2; white-space:nowrap }
+.brand { font-size:clamp(23px,2.1vw,43px); letter-spacing:-.046em; font-weight:720; gap:.3em }
+.brand img { width:1.55em; height:auto; filter: drop-shadow(0 -1px 0 #ffffff66) }
+nav { gap:2.55vw; margin-left:3vw }
+nav > *, .phone { padding: .75rem 0 }
+.right { gap:1.8vw }
+.phone { font-weight:600; letter-spacing:-.02em; font-size:1.05em }
+.outline { padding:.79em 1.38em; font-weight:550; border:1px solid #ffffff73; border-radius:3em }
+.menu { display:none }
+h1 { font-size:min(7.05vw,11.8svh); font-weight:680; letter-spacing:-.042em; line-height:.99; margin-left:-.054em }
+h1 span { display:block }
+h1 span:last-child { color:var(--accent) }
+section > p { font-size:clamp(18px,1.55vw,32px); line-height:1.42; font-weight:400; letter-spacing:-.02em; width:19.1em; margin:clamp(23px,3.5svh,48px) 0 clamp(30px,4.6svh,62px); color:#c6c6c6 }
+.actions { gap:2.2vw; font-size:clamp(15px,1.23vw,24px); letter-spacing:-.025em; font-weight:570 }
+.primary { background:var(--accent); color:#090805; border-radius:5em; gap:1.25em; font-weight:650; padding:1.15em 1.6em }
+.more { gap:.45em; padding:1em 0; letter-spacing:inherit }
+.more svg { transform:rotate(-45deg); width:1.2em; height:1.2em }
+.stage { position:absolute; inset:0; z-index:-1 }
+.still { background:center / 100% 100% no-repeat url('/desktop.webp') }
+canvas { display:block; width:100%; height:100%; touch-action:pan-y }
+canvas:focus-visible { outline-offset:-4px }
+[hidden] { display:none }
+.close,.menu { width:44px; height:44px; border-radius:50%; border:1px solid #ffffff47; background:#080808; place-items:center }
+.close { display:grid }
+dialog { width:min(440px,92vw); margin:auto; border:1px solid #ffffff35; padding:34px; background:#121212; color:inherit; border-radius:22px; font-size:17px }
+dialog::backdrop { background:#000b }
+.close { position:absolute; right:14px; top:14px }
+h2 { font-size:1.75em; letter-spacing:-.05em; margin:0 12px 18px 0 }
+#body p { margin:0 0 20px; color:#ccc }
+#body a,#body button { padding:14px 0; display:flex; align-items:center; justify-content:space-between; width:100%; border-top:1px solid #ffffff30 }
+#body a::after,#body button::after { content:'↗'; color:var(--accent) }
+@media(hover:hover) and (pointer:fine) {
+  nav > :hover,.phone:hover,.more:hover,#body a:hover,#body button:hover { color:var(--accent) }
+  .primary:hover { background:#ffe758; transform:translateY(-2px) }
+  .primary:hover svg { transform:translateX(4px) }
+  .more:hover svg { transform:translate(2px,-2px) rotate(-45deg) }
+  .outline:hover,.close:hover { color:#080808; background:#f5f5f3 }
+}
+@media(min-width:931px) and (min-aspect-ratio: 2/1) {
+  :root { font-size:clamp(14px,2.1svh,21px) }
+  main { padding-block:8rem 5rem }
+  .actions,section > p { font-size:1.15rem }
+  .brand { font-size:1.7rem }
+}
+@media(min-width:1600px) and (max-aspect-ratio: 2/1) { main { padding-block: 7rem } }
+@media(max-width:1190px) {
+  :root { --margin:4.7vw }
+  nav { gap:2vw; margin:0 }
+  .outline { padding:.75em 1em }
+  .primary { padding:1.1em 1.25em; gap:.75em }
+}
+@media(max-width:1050px) { .outline { display:none } }
+@media(max-width:930px), (max-aspect-ratio: 11/10) {
+  :root { --margin:6vw }
+  header { top:20px }
+  nav,.outline { display:none }
+  .menu { display:grid }
+  .menu svg { width:22px }
+  main { display:flex; flex-direction:column; padding:0; align-items:stretch; min-height:100svh }
+  section { margin:clamp(88px,11.5svh,138px) var(--margin) 0 }
+  h1 { font-size:min(14.1vw,8svh,88px); line-height:1 }
+  section > p { max-width:100%; font-size:clamp(16px,4.25vw,21px); margin:1.15em 0 1.4em }
+  .actions { gap:4vw; font-size:clamp(13px,3.5vw,17px) }
+  .still { background-image:url('/mobile.webp') }
+  .stage { position:relative; flex:1 0 auto; min-height:min(98vw,47svh); margin-top:10px }
+  canvas { position:absolute; inset:0 }
+  .phone { display:none }
+}
+@media(max-width:410px) {
+  .primary { padding:1.18em 1.05em; gap:.45em }
+  .actions { gap:3.2vw }
+  .more { gap:.2em }
+}
+@media(max-width:365px) { .actions { font-size:3.58vw; justify-content:space-between; gap:1vw; white-space:nowrap }
+  .primary { padding:1.28em .92em }
+  .more { padding:.65em 0 }
+  section { margin-top:78px }
+  section > p { font-size:15px; margin:14px 0 18px }
+  .stage { min-height:87vw } }
+@media(min-width:550px) and (max-width:930px), (min-width:550px) and (max-aspect-ratio:11/10) {
+  section { margin-top:clamp(84px,9svh,118px) }
+  h1 { font-size: min(12vw,7.3svh) }
+  .stage { min-height:46svh }
+}
+@media(prefers-reduced-motion:no-preference) {
+  h1 span,section > p,.actions { animation:enter .78s var(--ease) backwards }
+  h1 span:nth-child(2) { animation-delay:80ms }
+  h1 span:last-child { animation-delay:160ms }
+  section > p { animation-delay:270ms }
+  .actions { animation-delay:360ms }
+  @keyframes enter { from { opacity:0; transform:translateY(22px) } }
+}
+@media(prefers-reduced-motion:reduce) { * { transition:none !important } }
